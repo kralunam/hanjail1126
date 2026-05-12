@@ -1,0 +1,174 @@
+/* style.css */
+:root {
+  --text-color: #0000ff;
+  --title-color: #ff0000;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: "Gulim", "굴림", "Batang", serif; /* 근본 굴림체 */
+  color: var(--text-color);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 20px 100px; /* 하단 여백 넉넉히 */
+  text-align: center;
+}
+
+.content {
+  border: 5px double #0000ff;
+  padding: 30px;
+  background: #fff;
+  box-shadow: 10px 10px 0px #ddd; /* 촌스러운 그림자 */
+}
+
+/* 제목 스타일 */
+.sectionTitle {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ff00ff;
+  text-shadow: 2px 2px 0 #ccc;
+  margin: 60px 0 20px;
+  letter-spacing: -2px;
+  border-bottom: 2px dashed red; /* 밑줄 쫙 */
+  display: inline-block;
+}
+
+.lead {
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #0000ff;
+  display: inline-block;
+  padding: 5px 15px;
+  margin-bottom: 20px;
+  transform: rotate(-1deg);
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  color: #000;
+  word-break: keep-all;
+}
+
+/* 형광펜 효과 (진지함 강조) */
+.highlight {
+  background: linear-gradient(to top, #ff0 50%, transparent 50%);
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+/* 이미지 카드 */
+.imgCard {
+  margin: 30px auto;
+  width: 90%;
+  border: 4px solid #000;
+  padding: 10px;
+  background: #eee;
+}
+.imgCard img { width: 100%; display: block; }
+
+.cap {
+  font-size: 16px;
+  font-weight: bold;
+  color: #0000ff;
+  margin-top: 10px;
+  text-decoration: underline;
+}
+
+/* 가짜 리뷰 박스 */
+.review-box {
+  border: 3px dotted #ff0000;
+  padding: 15px;
+  margin: 20px 0;
+  background: #fff0f0;
+  text-align: left;
+}
+.review-name { font-weight: bold; color: #000; margin-bottom: 5px; }
+.review-text { color: #555; font-style: italic; }
+
+/* 강조 구문 */
+.punch {
+  font-size: 26px;
+  color: white;
+  background: red;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 20px;
+}
+
+/* 구분선 */
+hr {
+  border: 0;
+  height: 5px;
+  background: repeating-linear-gradient(45deg, red, red 10px, white 10px, white 20px);
+  margin: 50px 0;
+}
+
+/* 버튼 공통 */
+.btn {
+  font-family: "Gulim", "굴림";
+  font-size: 18px;
+  font-weight: bold;
+  padding: 12px 24px;
+  cursor: pointer;
+  border: 3px outset #ccc;
+  margin: 5px;
+}
+.btn:active { border: 3px inset #ccc; }
+.btn--primary { background: #0000ff; color: white; }
+.btn--danger { background: #ff0000; color: yellow; }
+
+/* 🚨 길막 팝업 🚨 */
+.blocker {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  place-items: center;
+  background: rgba(0,0,0,0.95);
+}
+.blocker.open { display: grid; }
+
+.blocker__card {
+  background: #ffffff;
+  border: 15px solid red;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(255,0,0,0.5);
+  max-width: 90%;
+  width: 650px;
+}
+
+.rainbow-text {
+  font-size: clamp(30px, 6vw, 65px);
+  font-weight: 900;
+  letter-spacing: -3px;
+  margin: 20px 0;
+  background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow 0.3s linear infinite;
+}
+@keyframes rainbow { to { background-position: 200% center; } }
+
+.bdesc {
+  font-size: 22px;
+  font-weight: bold;
+  color: black;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+.actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
